@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_functional
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: LjPeLY5d0THlww1g7z6E
+      MYSQL_DATABASE: db_functional_programming
+    ports:
+      - "3301:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+
+volumes:
+  mysql_data:
